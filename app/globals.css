@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+:root {
+  --blue: #1E4E8C;
+  --navy: #143965;
+  --teal: #148B87;
+  --bg: #F4F7FA;
+  --line: #DCE5ED;
+  --ink: #18304B;
+  --muted: #65778B;
+  --orange: #E78A31;
+  --danger: #BD493B;
+  --green: #258050;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Badge status */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge.belum {
+  background: #EDF0F3;
+  color: #65727E;
+}
+
+.badge.sedang {
+  background: #E7F0FB;
+  color: #2163AA;
+}
+
+.badge.selesai {
+  background: #E7F6ED;
+  color: #258050;
+}
+
+/* Card highlight bars */
+.card-indicator {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-indicator::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--blue);
+}
+
+.card-indicator.teal::before {
+  background: var(--teal);
+}
+
+.card-indicator.orange::before {
+  background: var(--orange);
+}
+
+.card-indicator.green::before {
+  background: var(--green);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EAF0F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #BACDD9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8FAEC2;
+}
+
+/* Leaflet container */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  font-family: inherit;
+}
+
+/* Print view optimization */
+@page report-landscape {
+  size: A3 landscape;
+  margin: 9mm;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm 10mm;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    min-width: 0 !important;
+    background: #fff !important;
+    color: #18304B !important;
+    font-size: 11px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  div {
+    min-height: auto !important;
+  }
+
+  main {
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Prevent elements from being clipped by overflow containers */
+  div, section, article {
+    overflow: visible !important;
+  }
+
+  /* Table print optimization */
+  table {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tfoot {
+    display: table-footer-group !important;
+  }
+
+  /* Ensure text doesn't get clipped with ellipsis in print */
+  .truncate {
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+  }
+
+  .print-table,
+  .print-table th,
+  .print-table td {
+    border: 1px solid #CBD5E1 !important;
+  }
+
+  /* Expand fixed modals when printing (e.g. Lembar Survey) */
+  .fixed.inset-0 {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  
+  .max-h-\[90vh\] {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-area {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #18304B !important;
+  }
+
+  .report-print-root section {
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .report-print-table-wrapper {
+    overflow: visible !important;
+    border: 0 !important;
+  }
+
+  .report-print-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    font-size: 7pt !important;
+  }
+
+  .report-print-table thead {
+    display: table-header-group;
+  }
+
+  .report-print-table tr {
+    break-inside: avoid;
+  }
+
+  .report-print-table th,
+  .report-print-table td {
+    padding: 4px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    color: #18304B !important;
+  }
+
+  .report-print-root .grid {
+    break-inside: avoid;
+  }
+}
